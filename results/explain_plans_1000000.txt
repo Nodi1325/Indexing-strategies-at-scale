@@ -1,0 +1,236 @@
+EXPLAIN ANALYZE LOGS FOR 1,000,000 ROWS
+============================================================
+[3NF | 1_No_Index | Q1_Point_Lookup]
+Gather  (cost=1000.00..13576.43 rows=11 width=20) (actual time=9.035..91.104 rows=10.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=4038 read=3329
+  ->  Parallel Seq Scan on results_3nf  (cost=0.00..12575.33 rows=5 width=20) (actual time=12.012..36.463 rows=3.33 loops=3)
+        Filter: (student_id = 1050)
+        Rows Removed by Filter: 333330
+        Buffers: shared hit=4038 read=3329
+Planning Time: 0.073 ms
+Execution Time: 91.147 ms
+--------------------------------------------------
+[3NF | 1_No_Index | Q3_Covering_Query]
+Gather  (cost=1000.00..14617.10 rows=1 width=8) (actual time=68.346..74.304 rows=0.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=5268 read=2099
+  ->  Parallel Seq Scan on results_3nf  (cost=0.00..13617.00 rows=1 width=8) (actual time=27.366..27.367 rows=0.00 loops=3)
+        Filter: ((student_id = 1050) AND (semester_id = 2))
+        Rows Removed by Filter: 333333
+        Buffers: shared hit=5268 read=2099
+Planning Time: 0.083 ms
+Execution Time: 74.329 ms
+--------------------------------------------------
+[1NF_Flat | 1_No_Index | Q1_Point_Lookup]
+Gather  (cost=1000.00..21556.43 rows=11 width=20) (actual time=42.637..143.716 rows=10.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=5679 read=9668 written=182
+  ->  Parallel Seq Scan on results_flat  (cost=0.00..20555.33 rows=5 width=20) (actual time=38.526..96.382 rows=3.33 loops=3)
+        Filter: (student_id = 1050)
+        Rows Removed by Filter: 333330
+        Buffers: shared hit=5679 read=9668 written=182
+Planning Time: 0.075 ms
+Execution Time: 143.766 ms
+--------------------------------------------------
+[1NF_Flat | 1_No_Index | Q3_Covering_Query]
+Gather  (cost=1000.00..22597.10 rows=1 width=8) (actual time=174.625..182.882 rows=0.00 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=9063 read=6284
+  ->  Parallel Seq Scan on results_flat  (cost=0.00..21597.00 rows=1 width=8) (actual time=75.952..75.953 rows=0.00 loops=3)
+        Filter: ((student_id = 1050) AND (semester_id = 2))
+        Rows Removed by Filter: 333333
+        Buffers: shared hit=9063 read=6284
+Planning Time: 0.077 ms
+Execution Time: 182.914 ms
+--------------------------------------------------
+[3NF | 2_Single_BTree | Q1_Point_Lookup]
+Bitmap Heap Scan on results_3nf  (cost=4.51..47.37 rows=11 width=20) (actual time=0.029..0.039 rows=10.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Heap Blocks: exact=10
+  Buffers: shared hit=13
+  ->  Bitmap Index Scan on idx_3nf_btree_stu  (cost=0.00..4.51 rows=11 width=0) (actual time=0.014..0.014 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.087 ms
+Execution Time: 0.057 ms
+--------------------------------------------------
+[3NF | 2_Single_BTree | Q3_Covering_Query]
+Bitmap Heap Scan on results_3nf  (cost=4.51..47.40 rows=1 width=8) (actual time=0.043..0.043 rows=0.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Filter: (semester_id = 2)
+  Rows Removed by Filter: 10
+  Heap Blocks: exact=10
+  Buffers: shared hit=13
+  ->  Bitmap Index Scan on idx_3nf_btree_stu  (cost=0.00..4.51 rows=11 width=0) (actual time=0.014..0.014 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.081 ms
+Execution Time: 0.057 ms
+--------------------------------------------------
+[1NF_Flat | 2_Single_BTree | Q1_Point_Lookup]
+Bitmap Heap Scan on results_flat  (cost=4.51..47.77 rows=11 width=20) (actual time=0.032..0.048 rows=10.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Heap Blocks: exact=10
+  Buffers: shared hit=13
+  ->  Bitmap Index Scan on idx_flat_btree_stu  (cost=0.00..4.51 rows=11 width=0) (actual time=0.016..0.017 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.087 ms
+Execution Time: 0.068 ms
+--------------------------------------------------
+[1NF_Flat | 2_Single_BTree | Q3_Covering_Query]
+Bitmap Heap Scan on results_flat  (cost=4.51..47.79 rows=1 width=8) (actual time=0.038..0.038 rows=0.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Filter: (semester_id = 2)
+  Rows Removed by Filter: 10
+  Heap Blocks: exact=10
+  Buffers: shared hit=13
+  ->  Bitmap Index Scan on idx_flat_btree_stu  (cost=0.00..4.51 rows=11 width=0) (actual time=0.012..0.012 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.074 ms
+Execution Time: 0.051 ms
+--------------------------------------------------
+[3NF | 3_Hash_Index | Q1_Point_Lookup]
+Bitmap Heap Scan on results_3nf  (cost=4.09..46.95 rows=11 width=20) (actual time=0.106..0.122 rows=10.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Heap Blocks: exact=10
+  Buffers: shared hit=11
+  ->  Bitmap Index Scan on idx_3nf_hash_stu  (cost=0.00..4.08 rows=11 width=0) (actual time=0.059..0.060 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=1
+Planning Time: 0.223 ms
+Execution Time: 0.165 ms
+--------------------------------------------------
+[3NF | 3_Hash_Index | Q3_Covering_Query]
+Bitmap Heap Scan on results_3nf  (cost=4.08..46.98 rows=1 width=8) (actual time=0.037..0.037 rows=0.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Filter: (semester_id = 2)
+  Rows Removed by Filter: 10
+  Heap Blocks: exact=10
+  Buffers: shared hit=11
+  ->  Bitmap Index Scan on idx_3nf_hash_stu  (cost=0.00..4.08 rows=11 width=0) (actual time=0.010..0.010 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=1
+Planning Time: 0.074 ms
+Execution Time: 0.053 ms
+--------------------------------------------------
+[1NF_Flat | 3_Hash_Index | Q1_Point_Lookup]
+Bitmap Heap Scan on results_flat  (cost=4.09..47.34 rows=11 width=20) (actual time=0.025..0.038 rows=10.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Heap Blocks: exact=10
+  Buffers: shared hit=11
+  ->  Bitmap Index Scan on idx_flat_hash_stu  (cost=0.00..4.08 rows=11 width=0) (actual time=0.008..0.008 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=1
+Planning Time: 0.077 ms
+Execution Time: 0.054 ms
+--------------------------------------------------
+[1NF_Flat | 3_Hash_Index | Q3_Covering_Query]
+Bitmap Heap Scan on results_flat  (cost=4.08..47.37 rows=1 width=8) (actual time=0.031..0.032 rows=0.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Filter: (semester_id = 2)
+  Rows Removed by Filter: 10
+  Heap Blocks: exact=10
+  Buffers: shared hit=11
+  ->  Bitmap Index Scan on idx_flat_hash_stu  (cost=0.00..4.08 rows=11 width=0) (actual time=0.007..0.007 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=1
+Planning Time: 0.059 ms
+Execution Time: 0.041 ms
+--------------------------------------------------
+[3NF | 4_Composite_Index | Q1_Point_Lookup]
+Bitmap Heap Scan on results_3nf  (cost=4.51..47.38 rows=11 width=20) (actual time=0.018..0.027 rows=10.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Heap Blocks: exact=10
+  Buffers: shared hit=13
+  ->  Bitmap Index Scan on idx_3nf_comp  (cost=0.00..4.51 rows=11 width=0) (actual time=0.010..0.010 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.053 ms
+Execution Time: 0.039 ms
+--------------------------------------------------
+[3NF | 4_Composite_Index | Q3_Covering_Query]
+Index Scan using idx_3nf_comp on results_3nf  (cost=0.42..8.45 rows=1 width=8) (actual time=0.013..0.013 rows=0.00 loops=1)
+  Index Cond: ((student_id = 1050) AND (semester_id = 2))
+  Index Searches: 1
+  Buffers: shared hit=3
+Planning Time: 0.076 ms
+Execution Time: 0.026 ms
+--------------------------------------------------
+[1NF_Flat | 4_Composite_Index | Q1_Point_Lookup]
+Bitmap Heap Scan on results_flat  (cost=4.51..47.77 rows=11 width=20) (actual time=0.036..0.045 rows=10.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Heap Blocks: exact=10
+  Buffers: shared hit=13
+  ->  Bitmap Index Scan on idx_flat_comp  (cost=0.00..4.51 rows=11 width=0) (actual time=0.013..0.013 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.047 ms
+Execution Time: 0.057 ms
+--------------------------------------------------
+[1NF_Flat | 4_Composite_Index | Q3_Covering_Query]
+Index Scan using idx_flat_comp on results_flat  (cost=0.42..8.45 rows=1 width=8) (actual time=0.008..0.008 rows=0.00 loops=1)
+  Index Cond: ((student_id = 1050) AND (semester_id = 2))
+  Index Searches: 1
+  Buffers: shared hit=3
+Planning Time: 0.045 ms
+Execution Time: 0.017 ms
+--------------------------------------------------
+[3NF | 5_Covering_Index | Q1_Point_Lookup]
+Bitmap Heap Scan on results_3nf  (cost=4.51..47.38 rows=11 width=20) (actual time=0.053..0.070 rows=10.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Heap Blocks: exact=10
+  Buffers: shared hit=13
+  ->  Bitmap Index Scan on idx_3nf_cov  (cost=0.00..4.51 rows=11 width=0) (actual time=0.024..0.024 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.162 ms
+Execution Time: 0.097 ms
+--------------------------------------------------
+[3NF | 5_Covering_Index | Q3_Covering_Query]
+Index Only Scan using idx_3nf_cov on results_3nf  (cost=0.42..8.45 rows=1 width=8) (actual time=0.018..0.018 rows=0.00 loops=1)
+  Index Cond: ((student_id = 1050) AND (semester_id = 2))
+  Heap Fetches: 0
+  Index Searches: 1
+  Buffers: shared hit=3
+Planning Time: 0.096 ms
+Execution Time: 0.035 ms
+--------------------------------------------------
+[1NF_Flat | 5_Covering_Index | Q1_Point_Lookup]
+Bitmap Heap Scan on results_flat  (cost=4.51..47.77 rows=11 width=20) (actual time=0.032..0.042 rows=10.00 loops=1)
+  Recheck Cond: (student_id = 1050)
+  Heap Blocks: exact=10
+  Buffers: shared hit=13
+  ->  Bitmap Index Scan on idx_flat_cov  (cost=0.00..4.51 rows=11 width=0) (actual time=0.017..0.018 rows=10.00 loops=1)
+        Index Cond: (student_id = 1050)
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.103 ms
+Execution Time: 0.063 ms
+--------------------------------------------------
+[1NF_Flat | 5_Covering_Index | Q3_Covering_Query]
+Index Only Scan using idx_flat_cov on results_flat  (cost=0.42..8.45 rows=1 width=8) (actual time=0.012..0.012 rows=0.00 loops=1)
+  Index Cond: ((student_id = 1050) AND (semester_id = 2))
+  Heap Fetches: 0
+  Index Searches: 1
+  Buffers: shared hit=3
+Planning Time: 0.076 ms
+Execution Time: 0.026 ms
+--------------------------------------------------

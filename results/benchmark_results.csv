@@ -1,0 +1,201 @@
+Row_Count,Schema,Index_Config,Query,Exec_Time_ms,Scan_Type,Shared_Hit_Blocks,Shared_Read_Blocks,Table_Size_MB,Index_Size_MB,Index_Build_ms,Write_2K_Rows_ms
+100000,3NF,1_No_Index,Q1_Point_Lookup,3.672,Seq Scan,736.0,0.0,5.75,2.16,0.0,
+100000,3NF,1_No_Index,Q2_Multi_Filter,3.505,Seq Scan,736.0,0.0,5.75,2.16,0.0,
+100000,3NF,1_No_Index,Q3_Covering_Query,3.802,Seq Scan,736.0,0.0,5.75,2.16,0.0,
+100000,3NF,1_No_Index,Q4_Analytical_Join,29.894,Seq Scan,1431.0,0.0,5.75,2.16,0.0,
+100000,3NF,1_No_Index,Q5_Write_2K_Insert,34.02,INSERT,0.0,0.0,5.75,2.16,0.0,34.02
+100000,1NF_Flat,1_No_Index,Q1_Point_Lookup,3.267,Seq Scan,1532.0,0.0,11.97,2.16,0.0,
+100000,1NF_Flat,1_No_Index,Q2_Multi_Filter,5.799,Seq Scan,1532.0,0.0,11.97,2.16,0.0,
+100000,1NF_Flat,1_No_Index,Q3_Covering_Query,5.112,Seq Scan,1532.0,0.0,11.97,2.16,0.0,
+100000,1NF_Flat,1_No_Index,Q4_Analytical_Join,7.468,Seq Scan,1532.0,0.0,11.97,2.16,0.0,
+100000,1NF_Flat,1_No_Index,Q5_Write_2K_Insert,42.41,INSERT,0.0,0.0,11.97,2.16,0.0,42.41
+100000,3NF,2_Single_BTree,Q1_Point_Lookup,0.016,Bitmap Heap Scan -> Bitmap Index Scan,2.2,0.2,5.86,4.77,196.79,
+100000,3NF,2_Single_BTree,Q2_Multi_Filter,0.011,Bitmap Heap Scan -> Bitmap Index Scan,2.4,0.0,5.86,4.77,196.79,
+100000,3NF,2_Single_BTree,Q3_Covering_Query,0.011,Bitmap Heap Scan -> Bitmap Index Scan,2.4,0.0,5.86,4.77,196.79,
+100000,3NF,2_Single_BTree,Q4_Analytical_Join,14.713,Bitmap Heap Scan -> Bitmap Index Scan,1436.6,0.0,5.86,4.77,196.79,
+100000,3NF,2_Single_BTree,Q5_Write_2K_Insert,27.84,INSERT,0.0,0.0,5.86,4.77,196.79,27.84
+100000,1NF_Flat,2_Single_BTree,Q1_Point_Lookup,0.039,Bitmap Heap Scan -> Bitmap Index Scan,1.6,0.8,12.2,4.77,180.96,
+100000,1NF_Flat,2_Single_BTree,Q2_Multi_Filter,0.012,Bitmap Heap Scan -> Bitmap Index Scan,2.4,0.0,12.2,4.77,180.96,
+100000,1NF_Flat,2_Single_BTree,Q3_Covering_Query,0.011,Bitmap Heap Scan -> Bitmap Index Scan,2.4,0.0,12.2,4.77,180.96,
+100000,1NF_Flat,2_Single_BTree,Q4_Analytical_Join,2.316,Bitmap Heap Scan -> Bitmap Index Scan,1478.4,4.0,12.2,4.77,180.96,
+100000,1NF_Flat,2_Single_BTree,Q5_Write_2K_Insert,51.71,INSERT,0.0,0.0,12.2,4.77,180.96,51.71
+100000,3NF,3_Hash_Index,Q1_Point_Lookup,0.035,Bitmap Heap Scan -> Bitmap Index Scan,1.4,0.0,5.86,6.27,154.85,
+100000,3NF,3_Hash_Index,Q2_Multi_Filter,0.015,Bitmap Heap Scan -> Bitmap Index Scan,1.4,0.0,5.86,6.27,154.85,
+100000,3NF,3_Hash_Index,Q3_Covering_Query,0.01,Bitmap Heap Scan -> Bitmap Index Scan,1.4,0.0,5.86,6.27,154.85,
+100000,3NF,3_Hash_Index,Q4_Analytical_Join,15.877,Seq Scan,1445.0,0.0,5.86,6.27,154.85,
+100000,3NF,3_Hash_Index,Q5_Write_2K_Insert,25.56,INSERT,0.0,0.0,5.86,6.27,154.85,25.56
+100000,1NF_Flat,3_Hash_Index,Q1_Point_Lookup,0.014,Bitmap Heap Scan -> Bitmap Index Scan,1.4,0.0,12.41,6.21,385.58,
+100000,1NF_Flat,3_Hash_Index,Q2_Multi_Filter,0.021,Bitmap Heap Scan -> Bitmap Index Scan,1.4,0.0,12.41,6.21,385.58,
+100000,1NF_Flat,3_Hash_Index,Q3_Covering_Query,0.009,Bitmap Heap Scan -> Bitmap Index Scan,1.4,0.0,12.41,6.21,385.58,
+100000,1NF_Flat,3_Hash_Index,Q4_Analytical_Join,25.084,Seq Scan,1589.0,0.0,12.41,6.21,385.58,
+100000,1NF_Flat,3_Hash_Index,Q5_Write_2K_Insert,109.72,INSERT,0.0,0.0,12.41,6.21,385.58,109.72
+100000,3NF,4_Composite_Index,Q1_Point_Lookup,0.019,Bitmap Heap Scan -> Bitmap Index Scan,2.4,0.0,5.86,4.4,145.05,
+100000,3NF,4_Composite_Index,Q2_Multi_Filter,0.009,Index Scan,2.0,0.0,5.86,4.4,145.05,
+100000,3NF,4_Composite_Index,Q3_Covering_Query,0.019,Index Scan,2.0,0.0,5.86,4.4,145.05,
+100000,3NF,4_Composite_Index,Q4_Analytical_Join,98.77,Seq Scan,1445.0,0.0,5.86,4.4,145.05,
+100000,3NF,4_Composite_Index,Q5_Write_2K_Insert,43.19,INSERT,0.0,0.0,5.86,4.4,145.05,43.19
+100000,1NF_Flat,4_Composite_Index,Q1_Point_Lookup,0.037,Bitmap Heap Scan -> Bitmap Index Scan,1.6,0.8,12.41,4.38,192.62,
+100000,1NF_Flat,4_Composite_Index,Q2_Multi_Filter,0.008,Index Scan,2.0,0.0,12.41,4.38,192.62,
+100000,1NF_Flat,4_Composite_Index,Q3_Covering_Query,0.022,Index Scan,2.0,0.0,12.41,4.38,192.62,
+100000,1NF_Flat,4_Composite_Index,Q4_Analytical_Join,24.863,Seq Scan,1589.0,0.0,12.41,4.38,192.62,
+100000,1NF_Flat,4_Composite_Index,Q5_Write_2K_Insert,146.42,INSERT,0.0,0.0,12.41,4.38,192.62,146.42
+100000,3NF,5_Covering_Index,Q1_Point_Lookup,0.031,Bitmap Heap Scan -> Bitmap Index Scan,3.2,0.2,5.86,6.12,132.61,
+100000,3NF,5_Covering_Index,Q2_Multi_Filter,0.008,Index Scan,3.0,0.0,5.86,6.12,132.61,
+100000,3NF,5_Covering_Index,Q3_Covering_Query,0.024,Index Only Scan,3.0,0.0,5.86,6.12,132.61,
+100000,3NF,5_Covering_Index,Q4_Analytical_Join,103.548,Seq Scan,1445.0,0.0,5.86,6.12,132.61,
+100000,3NF,5_Covering_Index,Q5_Write_2K_Insert,61.45,INSERT,0.0,0.0,5.86,6.12,132.61,61.45
+100000,1NF_Flat,5_Covering_Index,Q1_Point_Lookup,0.027,Bitmap Heap Scan -> Bitmap Index Scan,3.2,0.2,12.41,6.12,161.04,
+100000,1NF_Flat,5_Covering_Index,Q2_Multi_Filter,0.01,Index Scan,3.0,0.0,12.41,6.12,161.04,
+100000,1NF_Flat,5_Covering_Index,Q3_Covering_Query,0.012,Index Only Scan,3.0,0.0,12.41,6.12,161.04,
+100000,1NF_Flat,5_Covering_Index,Q4_Analytical_Join,23.552,Seq Scan,1589.0,0.0,12.41,6.12,161.04,
+100000,1NF_Flat,5_Covering_Index,Q5_Write_2K_Insert,123.49,INSERT,0.0,0.0,12.41,6.12,161.04,123.49
+1000000,3NF,1_No_Index,Q1_Point_Lookup,77.822,Seq Scan,3699.6,3667.4,57.55,21.5,0.0,
+1000000,3NF,1_No_Index,Q2_Multi_Filter,112.238,Seq Scan,4414.8,2952.2,57.55,21.5,0.0,
+1000000,3NF,1_No_Index,Q3_Covering_Query,75.19,Seq Scan,4986.0,2381.0,57.55,21.5,0.0,
+1000000,3NF,1_No_Index,Q4_Analytical_Join,166.875,Seq Scan,7806.0,1664.0,57.55,21.5,0.0,
+1000000,3NF,1_No_Index,Q5_Write_2K_Insert,59.24,INSERT,0.0,0.0,57.55,21.5,0.0,59.24
+1000000,1NF_Flat,1_No_Index,Q1_Point_Lookup,144.902,Seq Scan,4870.6,10476.4,119.9,21.5,0.0,
+1000000,1NF_Flat,1_No_Index,Q2_Multi_Filter,143.918,Seq Scan,6807.0,8540.0,119.9,21.5,0.0,
+1000000,1NF_Flat,1_No_Index,Q3_Covering_Query,137.338,Seq Scan,8329.8,7017.2,119.9,21.5,0.0,
+1000000,1NF_Flat,1_No_Index,Q4_Analytical_Join,154.774,Seq Scan,10113.0,5250.0,119.9,21.5,0.0,
+1000000,1NF_Flat,1_No_Index,Q5_Write_2K_Insert,120.19,INSERT,0.0,0.0,119.9,21.5,0.0,120.19
+1000000,3NF,2_Single_BTree,Q1_Point_Lookup,0.38,Bitmap Heap Scan -> Bitmap Index Scan,5.0,5.4,57.67,37.05,1931.06,
+1000000,3NF,2_Single_BTree,Q2_Multi_Filter,0.028,Bitmap Heap Scan -> Bitmap Index Scan,10.4,0.0,57.67,37.05,1931.06,
+1000000,3NF,2_Single_BTree,Q3_Covering_Query,0.032,Bitmap Heap Scan -> Bitmap Index Scan,10.4,0.0,57.67,37.05,1931.06,
+1000000,3NF,2_Single_BTree,Q4_Analytical_Join,182.109,Bitmap Heap Scan -> Bitmap Index Scan,9070.6,36.0,57.67,37.05,1931.06,
+1000000,3NF,2_Single_BTree,Q5_Write_2K_Insert,68.28,INSERT,0.0,0.0,57.67,37.05,1931.06,68.28
+1000000,1NF_Flat,2_Single_BTree,Q1_Point_Lookup,0.289,Bitmap Heap Scan -> Bitmap Index Scan,6.8,3.6,120.12,37.05,1807.88,
+1000000,1NF_Flat,2_Single_BTree,Q2_Multi_Filter,0.045,Bitmap Heap Scan -> Bitmap Index Scan,10.4,0.0,120.12,37.05,1807.88,
+1000000,1NF_Flat,2_Single_BTree,Q3_Covering_Query,0.045,Bitmap Heap Scan -> Bitmap Index Scan,10.4,0.0,120.12,37.05,1807.88,
+1000000,1NF_Flat,2_Single_BTree,Q4_Analytical_Join,111.154,Bitmap Heap Scan -> Bitmap Index Scan,12555.0,2270.0,120.12,37.05,1807.88,
+1000000,1NF_Flat,2_Single_BTree,Q5_Write_2K_Insert,112.91,INSERT,0.0,0.0,120.12,37.05,1807.88,112.91
+1000000,3NF,3_Hash_Index,Q1_Point_Lookup,0.571,Bitmap Heap Scan -> Bitmap Index Scan,3.6,5.4,57.78,53.02,4765.66,
+1000000,3NF,3_Hash_Index,Q2_Multi_Filter,0.061,Bitmap Heap Scan -> Bitmap Index Scan,9.0,0.0,57.78,53.02,4765.66,
+1000000,3NF,3_Hash_Index,Q3_Covering_Query,0.027,Bitmap Heap Scan -> Bitmap Index Scan,9.0,0.0,57.78,53.02,4765.66,
+1000000,3NF,3_Hash_Index,Q4_Analytical_Join,183.417,Seq Scan,3334.0,6165.0,57.78,53.02,4765.66,
+1000000,3NF,3_Hash_Index,Q5_Write_2K_Insert,63.45,INSERT,0.0,0.0,57.78,53.02,4765.66,63.45
+1000000,1NF_Flat,3_Hash_Index,Q1_Point_Lookup,0.282,Bitmap Heap Scan -> Bitmap Index Scan,3.8,5.2,120.34,53.02,4473.84,
+1000000,1NF_Flat,3_Hash_Index,Q2_Multi_Filter,0.045,Bitmap Heap Scan -> Bitmap Index Scan,9.0,0.0,120.34,53.02,4473.84,
+1000000,1NF_Flat,3_Hash_Index,Q3_Covering_Query,0.033,Bitmap Heap Scan -> Bitmap Index Scan,9.0,0.0,120.34,53.02,4473.84,
+1000000,1NF_Flat,3_Hash_Index,Q4_Analytical_Join,162.056,Seq Scan,6298.2,9120.8,120.34,53.02,4473.84,
+1000000,1NF_Flat,3_Hash_Index,Q5_Write_2K_Insert,122.36,INSERT,0.0,0.0,120.34,53.02,4473.84,122.36
+1000000,3NF,4_Composite_Index,Q1_Point_Lookup,0.147,Bitmap Heap Scan -> Bitmap Index Scan,8.8,1.8,57.89,41.77,1359.4,
+1000000,3NF,4_Composite_Index,Q2_Multi_Filter,0.017,Index Scan,3.4,0.0,57.89,41.77,1359.4,
+1000000,3NF,4_Composite_Index,Q3_Covering_Query,0.015,Index Scan,3.4,0.0,57.89,41.77,1359.4,
+1000000,3NF,4_Composite_Index,Q4_Analytical_Join,207.489,Seq Scan,3710.0,5803.0,57.89,41.77,1359.4,
+1000000,3NF,4_Composite_Index,Q5_Write_2K_Insert,56.85,INSERT,0.0,0.0,57.89,41.77,1359.4,56.85
+1000000,1NF_Flat,4_Composite_Index,Q1_Point_Lookup,0.066,Bitmap Heap Scan -> Bitmap Index Scan,8.8,1.8,120.55,41.77,1355.31,
+1000000,1NF_Flat,4_Composite_Index,Q2_Multi_Filter,0.013,Index Scan,3.4,0.0,120.55,41.77,1355.31,
+1000000,1NF_Flat,4_Composite_Index,Q3_Covering_Query,0.012,Index Scan,3.4,0.0,120.55,41.77,1355.31,
+1000000,1NF_Flat,4_Composite_Index,Q4_Analytical_Join,149.805,Seq Scan,8312.8,7134.2,120.55,41.77,1355.31,
+1000000,1NF_Flat,4_Composite_Index,Q5_Write_2K_Insert,112.16,INSERT,0.0,0.0,120.55,41.77,1355.31,112.16
+1000000,3NF,5_Covering_Index,Q1_Point_Lookup,0.118,Bitmap Heap Scan -> Bitmap Index Scan,8.8,1.6,58.0,60.12,2023.19,
+1000000,3NF,5_Covering_Index,Q2_Multi_Filter,0.037,Index Scan,3.4,0.0,58.0,60.12,2023.19,
+1000000,3NF,5_Covering_Index,Q3_Covering_Query,0.038,Index Only Scan,3.4,0.0,58.0,60.12,2023.19,
+1000000,3NF,5_Covering_Index,Q4_Analytical_Join,199.801,Seq Scan,5806.0,3721.0,58.0,60.12,2023.19,
+1000000,3NF,5_Covering_Index,Q5_Write_2K_Insert,70.68,INSERT,0.0,0.0,58.0,60.12,2023.19,70.68
+1000000,1NF_Flat,5_Covering_Index,Q1_Point_Lookup,0.167,Bitmap Heap Scan -> Bitmap Index Scan,8.8,1.6,120.77,60.12,2026.07,
+1000000,1NF_Flat,5_Covering_Index,Q2_Multi_Filter,0.032,Index Scan,3.4,0.0,120.77,60.12,2026.07,
+1000000,1NF_Flat,5_Covering_Index,Q3_Covering_Query,0.031,Index Only Scan,3.4,0.0,120.77,60.12,2026.07,
+1000000,1NF_Flat,5_Covering_Index,Q4_Analytical_Join,146.98,Seq Scan,10448.0,5027.0,120.77,60.12,2026.07,
+1000000,1NF_Flat,5_Covering_Index,Q5_Write_2K_Insert,121.93,INSERT,0.0,0.0,120.77,60.12,2026.07,121.93
+5000000,3NF,1_No_Index,Q1_Point_Lookup,266.175,Seq Scan,4580.6,32269.4,287.89,107.18,0.0,
+5000000,3NF,1_No_Index,Q2_Multi_Filter,309.75,Seq Scan,6556.2,30293.8,287.89,107.18,0.0,
+5000000,3NF,1_No_Index,Q3_Covering_Query,297.329,Seq Scan,8251.0,28599.0,287.89,107.18,0.0,
+5000000,3NF,1_No_Index,Q4_Analytical_Join,471.7,Seq Scan,12332.4,26620.6,287.89,107.18,0.0,
+5000000,3NF,1_No_Index,Q5_Write_2K_Insert,56.75,INSERT,0.0,0.0,287.89,107.18,0.0,56.75
+5000000,1NF_Flat,1_No_Index,Q1_Point_Lookup,1082.507,Seq Scan,1087.8,75669.2,599.66,107.18,0.0,
+5000000,1NF_Flat,1_No_Index,Q2_Multi_Filter,1048.687,Seq Scan,3063.0,73694.0,599.66,107.18,0.0,
+5000000,1NF_Flat,1_No_Index,Q3_Covering_Query,1037.104,Seq Scan,4755.0,72002.0,599.66,107.18,0.0,
+5000000,1NF_Flat,1_No_Index,Q4_Analytical_Join,656.748,Seq Scan,6745.0,70028.0,599.66,107.18,0.0,
+5000000,1NF_Flat,1_No_Index,Q5_Write_2K_Insert,119.12,INSERT,0.0,0.0,599.66,107.18,0.0,119.12
+5000000,3NF,2_Single_BTree,Q1_Point_Lookup,1.148,Bitmap Heap Scan -> Bitmap Index Scan,18.4,33.0,288.01,174.21,9429.34,
+5000000,3NF,2_Single_BTree,Q2_Multi_Filter,0.075,Bitmap Heap Scan -> Bitmap Index Scan,51.4,0.0,288.01,174.21,9429.34,
+5000000,3NF,2_Single_BTree,Q3_Covering_Query,0.069,Bitmap Heap Scan -> Bitmap Index Scan,51.4,0.0,288.01,174.21,9429.34,
+5000000,3NF,2_Single_BTree,Q4_Analytical_Join,480.404,Bitmap Heap Scan -> Bitmap Index Scan,1587.6,37500.0,288.01,174.21,9429.34,
+5000000,3NF,2_Single_BTree,Q5_Write_2K_Insert,132.54,INSERT,0.0,0.0,288.01,174.21,9429.34,132.54
+5000000,1NF_Flat,2_Single_BTree,Q1_Point_Lookup,2.906,Bitmap Heap Scan -> Bitmap Index Scan,11.8,39.6,599.89,174.21,12548.17,
+5000000,1NF_Flat,2_Single_BTree,Q2_Multi_Filter,0.111,Bitmap Heap Scan -> Bitmap Index Scan,51.4,0.0,599.89,174.21,12548.17,
+5000000,1NF_Flat,2_Single_BTree,Q3_Covering_Query,0.13,Bitmap Heap Scan -> Bitmap Index Scan,51.4,0.0,599.89,174.21,12548.17,
+5000000,1NF_Flat,2_Single_BTree,Q4_Analytical_Join,1733.112,Bitmap Heap Scan -> Bitmap Index Scan,52.0,74087.8,599.89,174.21,12548.17,
+5000000,1NF_Flat,2_Single_BTree,Q5_Write_2K_Insert,162.74,INSERT,0.0,0.0,599.89,174.21,12548.17,162.74
+5000000,3NF,3_Hash_Index,Q1_Point_Lookup,1.525,Bitmap Heap Scan -> Bitmap Index Scan,11.6,38.0,288.12,260.88,19290.02,
+5000000,3NF,3_Hash_Index,Q2_Multi_Filter,0.1,Bitmap Heap Scan -> Bitmap Index Scan,49.6,0.0,288.12,260.88,19290.02,
+5000000,3NF,3_Hash_Index,Q3_Covering_Query,0.073,Bitmap Heap Scan -> Bitmap Index Scan,49.6,0.0,288.12,260.88,19290.02,
+5000000,3NF,3_Hash_Index,Q4_Analytical_Join,493.548,Seq Scan,3450.8,35531.2,288.12,260.88,19290.02,
+5000000,3NF,3_Hash_Index,Q5_Write_2K_Insert,193.47,INSERT,0.0,0.0,288.12,260.88,19290.02,193.47
+5000000,1NF_Flat,3_Hash_Index,Q1_Point_Lookup,2.869,Bitmap Heap Scan -> Bitmap Index Scan,11.4,38.2,600.11,260.88,19225.87,
+5000000,1NF_Flat,3_Hash_Index,Q2_Multi_Filter,0.114,Bitmap Heap Scan -> Bitmap Index Scan,49.6,0.0,600.11,260.88,19225.87,
+5000000,1NF_Flat,3_Hash_Index,Q3_Covering_Query,0.093,Bitmap Heap Scan -> Bitmap Index Scan,49.6,0.0,600.11,260.88,19225.87,
+5000000,1NF_Flat,3_Hash_Index,Q4_Analytical_Join,969.714,Seq Scan,1363.2,75466.8,600.11,260.88,19225.87,
+5000000,1NF_Flat,3_Hash_Index,Q5_Write_2K_Insert,231.28,INSERT,0.0,0.0,600.11,260.88,19225.87,231.28
+5000000,3NF,4_Composite_Index,Q1_Point_Lookup,1.276,Bitmap Heap Scan -> Bitmap Index Scan,12.0,39.6,288.23,181.6,5636.11,
+5000000,3NF,4_Composite_Index,Q2_Multi_Filter,0.039,Index Scan,5.6,0.0,288.23,181.6,5636.11,
+5000000,3NF,4_Composite_Index,Q3_Covering_Query,0.017,Index Scan,5.6,0.0,288.23,181.6,5636.11,
+5000000,3NF,4_Composite_Index,Q4_Analytical_Join,556.733,Seq Scan,3637.2,35358.8,288.23,181.6,5636.11,
+5000000,3NF,4_Composite_Index,Q5_Write_2K_Insert,59.78,INSERT,0.0,0.0,288.23,181.6,5636.11,59.78
+5000000,1NF_Flat,4_Composite_Index,Q1_Point_Lookup,0.124,Bitmap Heap Scan -> Bitmap Index Scan,49.8,1.8,600.33,181.6,6449.9,
+5000000,1NF_Flat,4_Composite_Index,Q2_Multi_Filter,0.026,Index Scan,5.6,0.0,600.33,181.6,6449.9,
+5000000,1NF_Flat,4_Composite_Index,Q3_Covering_Query,0.051,Index Scan,5.6,0.0,600.33,181.6,6449.9,
+5000000,1NF_Flat,4_Composite_Index,Q4_Analytical_Join,817.499,Seq Scan,3530.0,73328.0,600.33,181.6,6449.9,
+5000000,1NF_Flat,4_Composite_Index,Q5_Write_2K_Insert,159.55,INSERT,0.0,0.0,600.33,181.6,6449.9,159.55
+5000000,3NF,5_Covering_Index,Q1_Point_Lookup,0.093,Bitmap Heap Scan -> Bitmap Index Scan,50.0,1.8,288.34,300.2,8694.71,
+5000000,3NF,5_Covering_Index,Q2_Multi_Filter,0.019,Index Scan,5.6,0.0,288.34,300.2,8694.71,
+5000000,3NF,5_Covering_Index,Q3_Covering_Query,0.013,Index Only Scan,4.0,0.0,288.34,300.2,8694.71,
+5000000,3NF,5_Covering_Index,Q4_Analytical_Join,538.632,Seq Scan,5796.0,33214.0,288.34,300.2,8694.71,
+5000000,3NF,5_Covering_Index,Q5_Write_2K_Insert,74.21,INSERT,0.0,0.0,288.34,300.2,8694.71,74.21
+5000000,1NF_Flat,5_Covering_Index,Q1_Point_Lookup,0.184,Bitmap Heap Scan -> Bitmap Index Scan,50.0,1.8,600.55,300.2,9149.4,
+5000000,1NF_Flat,5_Covering_Index,Q2_Multi_Filter,0.027,Index Scan,5.6,0.0,600.55,300.2,9149.4,
+5000000,1NF_Flat,5_Covering_Index,Q3_Covering_Query,0.015,Index Only Scan,4.6,0.0,600.55,300.2,9149.4,
+5000000,1NF_Flat,5_Covering_Index,Q4_Analytical_Join,822.823,Seq Scan,5698.0,71188.0,600.55,300.2,9149.4,
+5000000,1NF_Flat,5_Covering_Index,Q5_Write_2K_Insert,126.78,INSERT,0.0,0.0,600.55,300.2,9149.4,126.78
+10000000,3NF,1_No_Index,Q1_Point_Lookup,645.817,Seq Scan,4546.8,69139.2,575.67,214.28,0.01,
+10000000,3NF,1_No_Index,Q2_Multi_Filter,626.918,Seq Scan,6522.0,67164.0,575.67,214.28,0.01,
+10000000,3NF,1_No_Index,Q3_Covering_Query,611.731,Seq Scan,8214.0,65472.0,575.67,214.28,0.01,
+10000000,3NF,1_No_Index,Q4_Analytical_Join,850.065,Seq Scan,12293.8,63495.2,575.67,214.28,0.01,
+10000000,3NF,1_No_Index,Q5_Write_2K_Insert,53.64,INSERT,0.0,0.0,575.67,214.28,0.01,53.64
+10000000,1NF_Flat,1_No_Index,Q1_Point_Lookup,2063.313,Seq Scan,1108.4,152383.6,1199.16,214.28,0.0,
+10000000,1NF_Flat,1_No_Index,Q2_Multi_Filter,2059.355,Seq Scan,3085.0,150407.0,1199.16,214.28,0.0,
+10000000,1NF_Flat,1_No_Index,Q3_Covering_Query,1975.355,Seq Scan,4777.0,148715.0,1199.16,214.28,0.0,
+10000000,1NF_Flat,1_No_Index,Q4_Analytical_Join,2012.593,Seq Scan,6767.0,146741.0,1199.16,214.28,0.0,
+10000000,1NF_Flat,1_No_Index,Q5_Write_2K_Insert,122.57,INSERT,0.0,0.0,1199.16,214.28,0.0,122.57
+10000000,3NF,2_Single_BTree,Q1_Point_Lookup,1.952,Bitmap Heap Scan -> Bitmap Index Scan,30.6,69.2,575.79,348.16,21078.1,
+10000000,3NF,2_Single_BTree,Q2_Multi_Filter,0.117,Bitmap Heap Scan -> Bitmap Index Scan,99.8,0.0,575.79,348.16,21078.1,
+10000000,3NF,2_Single_BTree,Q3_Covering_Query,0.192,Bitmap Heap Scan -> Bitmap Index Scan,99.8,0.0,575.79,348.16,21078.1,
+10000000,3NF,2_Single_BTree,Q4_Analytical_Join,1012.59,Bitmap Heap Scan -> Bitmap Index Scan,1445.0,74581.2,575.79,348.16,21078.1,
+10000000,3NF,2_Single_BTree,Q5_Write_2K_Insert,71.68,INSERT,0.0,0.0,575.79,348.16,21078.1,71.68
+10000000,1NF_Flat,2_Single_BTree,Q1_Point_Lookup,6.532,Bitmap Heap Scan -> Bitmap Index Scan,25.2,74.8,1199.38,348.16,22995.12,
+10000000,1NF_Flat,2_Single_BTree,Q2_Multi_Filter,0.201,Bitmap Heap Scan -> Bitmap Index Scan,100.0,0.0,1199.38,348.16,22995.12,
+10000000,1NF_Flat,2_Single_BTree,Q3_Covering_Query,0.165,Bitmap Heap Scan -> Bitmap Index Scan,100.0,0.0,1199.38,348.16,22995.12,
+10000000,1NF_Flat,2_Single_BTree,Q4_Analytical_Join,3317.016,Bitmap Heap Scan -> Bitmap Index Scan,52.0,148198.0,1199.38,348.16,22995.12,
+10000000,1NF_Flat,2_Single_BTree,Q5_Write_2K_Insert,110.48,INSERT,0.0,0.0,1199.38,348.16,22995.12,110.48
+10000000,3NF,3_Hash_Index,Q1_Point_Lookup,5.51,Bitmap Heap Scan -> Bitmap Index Scan,24.0,74.0,575.9,537.25,40785.79,
+10000000,3NF,3_Hash_Index,Q2_Multi_Filter,0.116,Bitmap Heap Scan -> Bitmap Index Scan,98.0,0.0,575.9,537.25,40785.79,
+10000000,3NF,3_Hash_Index,Q3_Covering_Query,0.135,Bitmap Heap Scan -> Bitmap Index Scan,98.0,0.0,575.9,537.25,40785.79,
+10000000,3NF,3_Hash_Index,Q4_Analytical_Join,857.778,Seq Scan,3694.6,72123.4,575.9,537.25,40785.79,
+10000000,3NF,3_Hash_Index,Q5_Write_2K_Insert,327.74,INSERT,0.0,0.0,575.9,537.25,40785.79,327.74
+10000000,1NF_Flat,3_Hash_Index,Q1_Point_Lookup,5.319,Bitmap Heap Scan -> Bitmap Index Scan,24.0,74.2,1199.6,537.25,44800.56,
+10000000,1NF_Flat,3_Hash_Index,Q2_Multi_Filter,0.209,Bitmap Heap Scan -> Bitmap Index Scan,98.2,0.0,1199.6,537.25,44800.56,
+10000000,1NF_Flat,3_Hash_Index,Q3_Covering_Query,0.088,Bitmap Heap Scan -> Bitmap Index Scan,98.2,0.0,1199.6,537.25,44800.56,
+10000000,1NF_Flat,3_Hash_Index,Q4_Analytical_Join,2177.798,Seq Scan,1611.0,151954.0,1199.6,537.25,44800.56,
+10000000,1NF_Flat,3_Hash_Index,Q5_Write_2K_Insert,692.46,INSERT,0.0,0.0,1199.6,537.25,44800.56,692.46
+10000000,3NF,4_Composite_Index,Q1_Point_Lookup,1.949,Bitmap Heap Scan -> Bitmap Index Scan,24.8,75.2,576.01,326.81,13449.09,
+10000000,3NF,4_Composite_Index,Q2_Multi_Filter,0.043,Index Scan,8.0,0.0,576.01,326.81,13449.09,
+10000000,3NF,4_Composite_Index,Q3_Covering_Query,0.023,Index Scan,8.0,0.0,576.01,326.81,13449.09,
+10000000,3NF,4_Composite_Index,Q4_Analytical_Join,954.474,Seq Scan,3968.2,71863.8,576.01,326.81,13449.09,
+10000000,3NF,4_Composite_Index,Q5_Write_2K_Insert,68.19,INSERT,0.0,0.0,576.01,326.81,13449.09,68.19
+10000000,1NF_Flat,4_Composite_Index,Q1_Point_Lookup,0.18,Bitmap Heap Scan -> Bitmap Index Scan,98.4,1.8,1199.82,326.81,13935.15,
+10000000,1NF_Flat,4_Composite_Index,Q2_Multi_Filter,0.016,Index Scan,8.0,0.0,1199.82,326.81,13935.15,
+10000000,1NF_Flat,4_Composite_Index,Q3_Covering_Query,0.017,Index Scan,8.0,0.0,1199.82,326.81,13935.15,
+10000000,1NF_Flat,4_Composite_Index,Q4_Analytical_Join,2239.597,Seq Scan,3799.6,149793.4,1199.82,326.81,13935.15,
+10000000,1NF_Flat,4_Composite_Index,Q5_Write_2K_Insert,146.03,INSERT,0.0,0.0,1199.82,326.81,13935.15,146.03
+10000000,3NF,5_Covering_Index,Q1_Point_Lookup,0.534,Bitmap Heap Scan -> Bitmap Index Scan,99.2,2.2,576.12,600.35,19963.53,
+10000000,3NF,5_Covering_Index,Q2_Multi_Filter,0.039,Index Scan,9.0,0.0,576.12,600.35,19963.53,
+10000000,3NF,5_Covering_Index,Q3_Covering_Query,0.038,Index Only Scan,6.2,0.0,576.12,600.35,19963.53,
+10000000,3NF,5_Covering_Index,Q4_Analytical_Join,987.587,Seq Scan,6122.0,69724.0,576.12,600.35,19963.53,
+10000000,3NF,5_Covering_Index,Q5_Write_2K_Insert,173.54,INSERT,0.0,0.0,576.12,600.35,19963.53,173.54
+10000000,1NF_Flat,5_Covering_Index,Q1_Point_Lookup,0.176,Bitmap Heap Scan -> Bitmap Index Scan,99.4,2.2,1200.04,600.35,20928.49,
+10000000,1NF_Flat,5_Covering_Index,Q2_Multi_Filter,0.021,Index Scan,9.0,0.0,1200.04,600.35,20928.49,
+10000000,1NF_Flat,5_Covering_Index,Q3_Covering_Query,0.022,Index Only Scan,7.2,0.0,1200.04,600.35,20928.49,
+10000000,1NF_Flat,5_Covering_Index,Q4_Analytical_Join,2290.161,Seq Scan,5966.2,147654.8,1200.04,600.35,20928.49,
+10000000,1NF_Flat,5_Covering_Index,Q5_Write_2K_Insert,155.5,INSERT,0.0,0.0,1200.04,600.35,20928.49,155.5
